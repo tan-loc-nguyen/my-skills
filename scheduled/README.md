@@ -28,4 +28,6 @@ git clone <repo-url> ~/audits/<repo>
 
 Check `gh auth status` once in that shell: the run pushes branches and opens PRs as you.
 
+If a skill reads an observability platform (`tan:logging-audit` reads dashboards through `tan:telemetry`'s adapters), put the platform's environment in the cron line — e.g. `export DD_SITE=datadoghq.com &&` before `cd` — so its commands start with the tool name and match the skill's `allowed-tools`.
+
 **Security:** running a test suite executes the repo's code, and these skills are allowed to run test commands without asking. Schedule them only on repositories you trust.
