@@ -78,7 +78,7 @@ Arguments: `location` (`file:line`), `message` (what this captures), `data` (the
 | Browser, local process, iOS simulator | `127.0.0.1:<port>` |
 | Docker Desktop (macOS, Windows) | `host.docker.internal:<port>` |
 | Docker on Linux | `host.docker.internal:<port>` — requires `start --host 0.0.0.0` and running the container with `--add-host=host.docker.internal:host-gateway` (or use `--network host` and `127.0.0.1`) |
-| Android emulator | `10.0.2.2:<port>`, or run `adb reverse tcp:<port> tcp:<port>` and use `127.0.0.1` |
+| Android emulator | Run `adb reverse tcp:<port> tcp:<port>`, then `127.0.0.1:<port>` — works even in apps that block plain HTTP. (`10.0.2.2:<port>` reaches the host too, but apps block it by default; browsers allow it.) |
 | Physical Android phone (USB) | `adb reverse tcp:<port> tcp:<port>`, then `127.0.0.1:<port>` |
 | Physical iPhone, or any device on Wi-Fi | Your machine's LAN IP — requires `start --host 0.0.0.0` |
 
@@ -101,7 +101,7 @@ Done when cleanup prints **CLEAN**. Tell the user what was removed.
 |---------|-----|
 | No logs after reproducing | `status` — is the server running? Test it: `curl -X POST http://127.0.0.1:<port> -d '{"location":"test"}'`. Add a log at the top of the file to confirm the code runs at all. |
 | Browser logs missing | `.claude/instrument/server.out` lists rejected origins — restart with `--allow-origin <origin>` for a page not on localhost or a private IP. Otherwise check the Network tab: a Content-Security-Policy `connect-src` can block the request. |
-| Android logs missing | Android blocks plain HTTP by default (API 28+). Debug builds need `android:usesCleartextTraffic="true"` or a network security config. React Native debug builds already allow it. |
+| Android logs missing | Android apps block plain HTTP to anything but `127.0.0.1` by default (API 28+; logcat shows "Cleartext HTTP traffic to … not permitted"). Switch to `adb reverse` + `127.0.0.1`, or allow cleartext in the debug build (`android:usesCleartextTraffic="true"`; React Native debug builds already do). |
 | Entries from the wrong run | `run <label>` before each reproduction, then filter on `run`. |
 | Too many entries | Keep the logs closest to the question; log a subset of large objects (`{id, status}`, not the whole record). |
 | Server won't start | Read `.claude/instrument/server.out`. Ports 7777–7799 all busy → free one. |

@@ -9,7 +9,7 @@ Before pasting:
 
 Tested = sent a real entry to the log server.
 
-## JavaScript / TypeScript — browser, Node 18+, Deno, Bun, React Native (tested: Node, Deno)
+## JavaScript / TypeScript — browser, Node 18+, Deno, Bun, React Native (tested: Chrome desktop and Android, iOS Safari, Node, Deno)
 
 ```js
 // tan-instrument:start
@@ -106,9 +106,9 @@ private static void _ilog(String location, String message, Object data, String t
 // tan-instrument:end
 ```
 
-## Kotlin — JVM and Android (untested)
+## Kotlin — JVM and Android (tested: JVM, Android API 37 app)
 
-A private top-level function in the file you instrument. It sends on a background thread because Android forbids network calls on the main thread.
+A private top-level function in the file you instrument. It sends on a background thread because Android forbids network calls on the main thread. Android apps block plain HTTP to anything but `127.0.0.1` by default — send to `127.0.0.1` through `adb reverse` (see Reaching the Server in SKILL.md).
 
 ```kotlin
 // tan-instrument:start
@@ -129,7 +129,7 @@ private fun _ilog(location: String, message: String, data: Any? = null, tag: Str
 // tan-instrument:end
 ```
 
-## C# — .NET Core 3+ / .NET 5+ (untested)
+## C# — .NET Core 3+ / .NET 5+ (tested: .NET 10)
 
 Members of the class you instrument. Fully qualified names, so no `using`. Sends asynchronously; a console app that exits immediately may drop its last entries.
 
@@ -172,7 +172,7 @@ end
 # tan-instrument:end
 ```
 
-## Rust (untested)
+## Rust (tested)
 
 A plain function in the file you instrument; std only. `data` is a string — pass `&format!("{:?}", value)`.
 
@@ -213,9 +213,9 @@ fn _ilog(location: &str, message: &str, data: &str, tag: &str) {
 // tan-instrument:end
 ```
 
-## Swift — iOS, macOS (tested: macOS)
+## Swift — iOS, macOS (tested: macOS, iOS simulator app)
 
-File-private, so two instrumented files don't clash. Needs `Foundation` (UIKit and SwiftUI files already have it). Use an IP address, not a hostname, so App Transport Security allows plain HTTP.
+File-private, so two instrumented files don't clash. Needs `Foundation` (UIKit and SwiftUI files already have it). App Transport Security allows this plain HTTP to `127.0.0.1`, `localhost`, and LAN IPs without any `Info.plist` exception.
 
 ```swift
 // tan-instrument:start
