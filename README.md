@@ -12,7 +12,8 @@ Personal [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/ski
 | `tan:inspect` | Observe runtime data flow through a system for learning, testing, or verification. Instruments entry/transform/branch/exit points and produces a narrated data flow from actual runtime values. |
 | `tan:learn` | Structured codebase learning with three modes: `--quick` (orient fast), standard (solid understanding with quizzes), and `--deep` (full mastery with Socratic challenges). |
 | `tan:observe` | Query observability platforms (logs, traces, metrics, monitors, incidents) to investigate errors, performance issues, or system behavior. |
-| `tan:review-plan` | Interactive code review across architecture, code quality, tests, and performance sections. |
+| `tan:review-plan` | Interactive review of a plan, design doc, or spec before any code is written. |
+| `tan:final-code-review` | Final review of the whole branch (including uncommitted work) before opening a PR: checks it against the ticket or spec, verifies serious findings, gives one verdict. |
 
 ## Installation
 
@@ -34,4 +35,5 @@ Invoke any skill in Claude Code:
 /tan:learn [area] [--quick | --deep]
 /tan:grill-me [plan or design to challenge]
 /tan:audit-tests [path/to/scope] [--report-only | --fix]
+/tan:final-code-review [ticket ID/URL or spec path]
 ```

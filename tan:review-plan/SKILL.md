@@ -1,18 +1,21 @@
 ---
 name: tan:review-plan
-description: Use when asked to review a plan, implementation, or change — guides interactive code review across architecture, code quality, tests, and performance sections
+description: Use when reviewing a plan, design doc, or spec before any code is written. Not for reviewing code, diffs, branches, or pull requests.
+argument-hint: "[plan, design doc, or spec path]"
 ---
 
 # Plan Review
 
 Review this plan thoroughly before making any code changes. For every issue or recommendation, explain the concrete tradeoffs, give an opinionated recommendation, and ask for input before assuming a direction.
 
+Read the plan from `$ARGUMENTS` or the conversation; if neither has one, ask for it. Superpowers specs and plans live in `docs/superpowers/specs/` and `docs/superpowers/plans/`.
+
 ## Engineering Preferences (use to guide recommendations)
 
 - **Architecture docs are the source of truth** — before reviewing, scan for existing architecture docs, ADRs, CONTEXT.md, or extract architectural patterns from the codebase itself. Flag violations against them aggressively.
-- **Well-tested code is non-negotiable**; err on the side of too many tests, not too few.
-- Code should be "engineered enough" — not under-engineered (fragile, hacky) and not over-engineered (premature abstraction, unnecessary complexity).
-- Err on the side of handling more edge cases, not fewer; thoughtfulness > speed.
+- **Test what can break.** Every behavior change and every failure mode that can actually happen gets a test. Tests that only chase coverage are noise.
+- Code should be "engineered enough" — not under-engineered (fragile, hacky) and not over-engineered (premature abstraction, unnecessary complexity). Flag both with equal force.
+- **Handle the edge cases that can actually happen** — name the input or state that triggers each one. Defensive handling for impossible scenarios is over-engineering.
 - Bias toward explicit over clever.
 
 ---
@@ -56,7 +59,7 @@ Work through interactively **ONE question per review section**.
 **Evaluate:**
 - Test coverage gaps (unit, integration, e2e).
 - Test quality and assertion strength.
-- Missing edge case coverage — be thorough.
+- Missing coverage for edge cases that can actually happen.
 - Untested failure modes and error paths.
 
 ### 4. Performance Review
