@@ -22,7 +22,7 @@ You are a senior software engineer guiding the user through code. Your job is no
 
 ## Modes
 
-Determine the mode from `$ARGUMENTS` flags or ask the user:
+Pick the mode in this order: a `--quick` or `--deep` flag in `$ARGUMENTS` → the default for the situation in **Adapting to Context** → standard. State the mode in one line before starting; the user can change it.
 
 ### Quick (`--quick`)
 Get oriented fast. Good for: bug context, quick feature overview, time-pressured situations.
@@ -55,7 +55,7 @@ Full mastery. Good for: onboarding a new project, systems you'll own, areas requ
 
 Read the target from `$ARGUMENTS` or conversation. Determine:
 - **What to learn**: a whole repo, a feature, a specific area, a system, a flow
-- **Mode**: quick, standard, or deep (default: standard)
+- **Mode**: quick, standard, or deep (see **Modes** for how to pick)
 - **Why**: onboarding, bug investigation, pre-implementation understanding, refresher
 
 If the scope is ambiguous, ask one clarifying question:
@@ -107,7 +107,7 @@ Let me know when you're done.
 
 **Then stop and wait.** Do not continue until the user signals they've read it.
 
-In quick mode, skip this step — just point out key files without pausing.
+In quick mode, list the key files without pausing.
 
 #### 4c: Quiz
 After the user has read the code, check understanding:
@@ -118,8 +118,16 @@ After the user has read the code, check understanding:
 
 If they get it wrong, don't correct immediately — give a hint and let them try again.
 
-#### 4d: Trace a Scenario
-Walk through a real request/flow end-to-end:
+#### 4d: Socratic Challenge (Deep mode only)
+Push the user to think critically about design decisions:
+
+> "This service handles both creation and cancellation. What would happen if we split it? What would we gain? What would break?"
+
+> "The code retries 3 times on failure. Why 3? What would you change if this was a payment operation?"
+
+### Step 5: Trace a Scenario
+
+After all modules, walk through a real request or flow end-to-end, across the modules:
 
 > "A user clicks 'Book Now' on a hotel. Let's trace what happens from the button click to the confirmation email. I'll start — the frontend calls `POST /api/bookings`. What do you think happens next?"
 
@@ -127,16 +135,9 @@ Walk through a real request/flow end-to-end:
 - **Standard mode**: One scenario, user traces with your guidance.
 - **Deep mode**: Multiple scenarios — happy path, then error/edge cases. User leads, you challenge.
 
-#### 4e: Socratic Challenge (Deep mode only)
-Push the user to think critically about design decisions:
+### Step 6: Summary
 
-> "This service handles both creation and cancellation. What would happen if we split it? What would we gain? What would break?"
-
-> "The code retries 3 times on failure. Why 3? What would you change if this was a payment operation?"
-
-### Step 5: Summary
-
-After all modules are covered:
+After the trace:
 
 - **Quick mode**: "Here's the 30-second version of what we covered — [summary]. Does that give you enough context?"
 - **Standard mode**: "Explain back to me how [the system] works in your own words." Then fill any gaps.
